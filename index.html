@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi agenda</title>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <header class="cabecera">
+            <h1>Mi agenda</h1>
+
+            <div class="selector-fecha">
+                <label for="mes">Mes:</label>
+                <select id="mes">
+                    <option value="0">Enero</option>
+                    <option value="1">Febrero</option>
+                    <option value="2">Marzo</option>
+                    <option value="3">Abril</option>
+                    <option value="4">Mayo</option>
+                    <option value="5">Junio</option>
+                    <option value="6">Julio</option>
+                    <option value="7">Agosto</option>
+                    <option value="8">Septiembre</option>
+                    <option value="9">Octubre</option>
+                    <option value="10">Noviembre</option>
+                    <option value="11">Diciembre</option>
+                </select>
+
+                <label for="anio">Año:</label>
+                <input type="number" id="anio" min="1900" max="2100">
+            </div>
+        </header>
+
+        <div class="contenido">
+
+            <!-- CALENDARIO -->
+            <section class="calendario">
+
+                <div class="dias-semana">
+                    <div>Lun</div>
+                    <div>Mar</div>
+                    <div>Mié</div>
+                    <div>Jue</div>
+                    <div>Vie</div>
+                    <div>Sáb</div>
+                    <div>Dom</div>
+                </div>
+
+                <div id="dias-calendario" class="dias-calendario">
+                    <!-- El calendario se genera desde JavaScript -->
+                </div>
+
+            </section>
+
+            <!-- PANEL DE EVENTOS -->
+            <aside id="panel-eventos" class="panel-eventos">
+
+                <h2 id="titulo-panel">Selecciona un día</h2>
+
+                <div id="lista-eventos" class="lista-eventos">
+                    <!-- Aquí aparecerán los eventos del día -->
+                </div>
+
+                <h3 id="titulo-formulario">Añadir evento</h3>
+
+                <form id="form-evento">
+
+                    <input type="hidden" id="evento-id">
+
+                    <label for="evento-titulo">Título:</label>
+                    <input
+                        type="text"
+                        id="evento-titulo"
+                        required
+                        maxlength="150"
+                    >
+
+                    <label for="evento-descripcion">Descripción:</label>
+                    <textarea
+                        id="evento-descripcion"
+                        rows="4"
+                    ></textarea>
+
+                    <div class="botones-formulario">
+                        <button type="submit" id="btn-guardar">
+                            Guardar evento
+                        </button>
+
+                        <button type="button" id="btn-cancelar" hidden>
+                            Cancelar
+                        </button>
+                    </div>
+
+                    <p id="mensaje" role="status"></p>
+
+                </form>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
