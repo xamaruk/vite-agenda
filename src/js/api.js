@@ -1,12 +1,41 @@
 // --------------------------------------
-// OBJETO LOCAL DE DATOS
+// CONFIGURACIÓN
 // --------------------------------------
 
-const datosAgenda = {
+// Nombre de la clave donde guardaremos los datos
+const CLAVE = 'agendaEventos';
 
-    eventos: []
 
-};
+// --------------------------------------
+// OBTENER EVENTOS DE LOCALSTORAGE
+// --------------------------------------
+
+function leerLocalStorage() {
+
+    const datos = localStorage.getItem(CLAVE);
+
+    // Si todavía no existen datos, devolver array vacío
+    if (!datos) {
+        return [];
+    }
+
+    return JSON.parse(datos);
+
+}
+
+
+// --------------------------------------
+// GUARDAR EVENTOS EN LOCALSTORAGE
+// --------------------------------------
+
+function guardarLocalStorage(eventos) {
+
+    localStorage.setItem(
+        CLAVE,
+        JSON.stringify(eventos)
+    );
+
+}
 
 
 // --------------------------------------
@@ -15,7 +44,7 @@ const datosAgenda = {
 
 export async function obtenerEventos() {
 
-    return datosAgenda.eventos;
+    return leerLocalStorage();
 
 }
 
@@ -26,7 +55,9 @@ export async function obtenerEventos() {
 
 export async function crearEvento(evento) {
 
-    // Generar un identificador nuevo
+    const eventos = leerLocalStorage();
+
+    // Generar identificador
     const nuevoId = Date.now();
 
     const nuevoEvento = {
@@ -34,11 +65,12 @@ export async function crearEvento(evento) {
         id: nuevoId
     };
 
-    // Añadir el evento al objeto local
-    datosAgenda.eventos.push(nuevoEvento);
+    eventos.push(nuevoEvento);
 
-    // Devolver el array actualizado
-    return datosAgenda.eventos;
+    // Guardar el array actualizado
+    guardarLocalStorage(eventos);
+
+    return eventos;
 
 }
 
@@ -49,8 +81,9 @@ export async function crearEvento(evento) {
 
 export async function actualizarEvento(id, evento) {
 
-    // Buscar la posición del evento
-    const indice = datosAgenda.eventos.findIndex(
+    const eventos = leerLocalStorage();
+
+    const indice = eventos.findIndex(
         item => String(item.id) === String(id)
     );
 
@@ -58,15 +91,15 @@ export async function actualizarEvento(id, evento) {
         throw new Error('No se ha encontrado el evento.');
     }
 
-    // Sustituir el evento anterior por el actualizado
-    datosAgenda.eventos[indice] = {
-        ...datosAgenda.eventos[indice],
+    eventos[indice] = {
+        ...eventos[indice],
         ...evento,
-        id: datosAgenda.eventos[indice].id
+        id: eventos[indice].id
     };
 
-    // Devolver el array actualizado
-    return datosAgenda.eventos;
+    guardarLocalStorage(eventos);
+
+    return eventos;
 
 }
 
@@ -77,8 +110,9 @@ export async function actualizarEvento(id, evento) {
 
 export async function eliminarEvento(id) {
 
-    // Buscar la posición del evento
-    const indice = datosAgenda.eventos.findIndex(
+    const eventos = leerLocalStorage();
+
+    const indice = eventos.findIndex(
         item => String(item.id) === String(id)
     );
 
@@ -86,10 +120,10 @@ export async function eliminarEvento(id) {
         throw new Error('No se ha encontrado el evento.');
     }
 
-    // Eliminar el evento
-    datosAgenda.eventos.splice(indice, 1);
+    eventos.splice(indice, 1);
 
-    // Devolver el array actualizado
-    return datosAgenda.eventos;
+    guardarLocalStorage(eventos);
+
+    return eventos;
 
 }
